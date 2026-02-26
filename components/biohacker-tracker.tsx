@@ -34,6 +34,7 @@ interface Supplement {
   benefits: string[]
   dosage: string
   timing: string
+  buyUrl?: string
 }
 
 interface HarmfulAdditive {
@@ -117,6 +118,7 @@ const supplements: Supplement[] = [
     ],
     dosage: "144mg de magnesio elementar (2g de treonato)",
     timing: "30-60 min antes de dormir",
+    buyUrl: "https://www.amazon.com.br/s?k=magnesio+treonato",
   },
   {
     id: "creatina",
@@ -132,6 +134,7 @@ const supplements: Supplement[] = [
     ],
     dosage: "3-5g por dia",
     timing: "Qualquer horario, com consistencia",
+    buyUrl: "https://www.amazon.com.br/s?k=creatina+monohidratada",
   },
   {
     id: "omega3",
@@ -147,6 +150,7 @@ const supplements: Supplement[] = [
     ],
     dosage: "2-3g combinados de EPA + DHA",
     timing: "Com refeicoes gordurosas",
+    buyUrl: "https://www.amazon.com.br/s?k=omega+3+epa+dha",
   },
   {
     id: "vitamina-d3",
@@ -162,6 +166,7 @@ const supplements: Supplement[] = [
     ],
     dosage: "2000-5000 UI D3 + 100-200mcg K2",
     timing: "Pela manha, com gordura",
+    buyUrl: "https://www.amazon.com.br/s?k=vitamina+d3+k2",
   },
   {
     id: "ashwagandha",
@@ -177,6 +182,7 @@ const supplements: Supplement[] = [
     ],
     dosage: "600mg extrato KSM-66",
     timing: "Noite, com refeicao",
+    buyUrl: "https://www.amazon.com.br/s?k=ashwagandha+ksm-66",
   },
   {
     id: "l-teanina",
@@ -192,6 +198,7 @@ const supplements: Supplement[] = [
     ],
     dosage: "100-200mg (ou 2:1 com cafeina)",
     timing: "Manha com cafe ou noite para relaxar",
+    buyUrl: "https://www.amazon.com.br/s?k=l-teanina",
   },
   {
     id: "lions-mane",
@@ -207,6 +214,7 @@ const supplements: Supplement[] = [
     ],
     dosage: "500-1000mg extrato (30% polissacarideos)",
     timing: "Manha, com ou sem comida",
+    buyUrl: "https://www.amazon.com.br/s?k=lions+mane+cogumelo",
   },
 ]
 
@@ -809,6 +817,17 @@ export function BiohackerTracker({ onNavigateToShop }: { onNavigateToShop?: () =
                             <p className="text-[11px] text-foreground">{supp.timing}</p>
                           </div>
                         </div>
+                        {supp.buyUrl && (
+                          <a
+                            href={supp.buyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-primary/30 bg-primary/5 text-primary text-xs font-semibold transition-all hover:bg-primary/10 active:scale-[0.98]"
+                          >
+                            <ShoppingBag className="w-3.5 h-3.5" />
+                            Comprar com Desconto
+                          </a>
+                        )}
                       </div>
                     </div>
                   )}

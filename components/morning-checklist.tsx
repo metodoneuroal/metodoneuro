@@ -5,11 +5,40 @@ import { Sunrise, Check, RotateCcw } from "lucide-react"
 import { Progress } from "@/components/ui/progress"
 
 const STORAGE_KEY = "neural-morning-checklist"
+const ACTIVATION_STORAGE_KEY = "neural-morning-activation"
 
 interface CheckItem {
   id: string
   label: string
   checked: boolean
+}
+
+interface ActivationFields {
+  intention: string
+  courage: string
+  priority: string
+}
+
+function loadActivation(): ActivationFields | null {
+  if (typeof window === "undefined") return null
+  try {
+    const raw = localStorage.getItem(ACTIVATION_STORAGE_KEY)
+    if (!raw) return null
+    const data = JSON.parse(raw) as { fields: ActivationFields; date: string }
+    const today = new Date().toDateString()
+    if (data.date !== today) return null
+    return data.fields
+  } catch {
+    return null
+  }
+}
+
+function saveActivation(fields: ActivationFields) {
+  if (typeof window === "undefined") return
+  localStorage.setItem(
+    ACTIVATION_STORAGE_KEY,
+    JSON.stringify({ fields, date: new Date().toDateString() })
+  )
 }
 
 const defaultItems: CheckItem[] = [
@@ -46,12 +75,27 @@ function saveChecklist(items: CheckItem[]) {
 export function MorningChecklist() {
   const [items, setItems] = useState<CheckItem[]>(defaultItems)
   const [hydrated, setHydrated] = useState(false)
+  const [activation, setActivation] = useState<ActivationFields>({
+    intention: "",
+    courage: "",
+    priority: "",
+  })
 
   useEffect(() => {
     const saved = loadChecklist()
     if (saved) setItems(saved)
+    const savedActivation = loadActivation()
+    if (savedActivation) setActivation(savedActivation)
     setHydrated(true)
   }, [])
+
+  const updateActivation = (field: keyof ActivationFields, value: string) => {
+    setActivation((prev) => {
+      const updated = { ...prev, [field]: value }
+      saveActivation(updated)
+      return updated
+    })
+  }
 
   const toggleItem = (id: string) => {
     setItems((prev) => {
@@ -111,6 +155,49 @@ export function MorningChecklist() {
             value={hydrated ? progressValue : 0}
             className="h-1.5 bg-secondary"
           />
+        </div>
+
+        {/* Activation fields */}
+        <div className="flex flex-col gap-2 mb-4">
+          <div>
+            <label htmlFor="intention" className="text-[10px] font-semibold text-primary uppercase tracking-wider mb-1 block">
+              Intencao do Dia
+            </label>
+            <input
+              id="intention"
+              type="text"
+              value={activation.intention}
+              onChange={(e) => updateActivation("intention", e.target.value)}
+              placeholder="Qual e minha intencao para hoje?"
+              className="w-full bg-secondary/60 border border-border/60 rounded-xl px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/40 focus:border-primary/30 transition-all"
+            />
+          </div>
+          <div>
+            <label htmlFor="courage" className="text-[10px] font-semibold text-[#F59E0B] uppercase tracking-wider mb-1 block">
+              Coragem
+            </label>
+            <input
+              id="courage"
+              type="text"
+              value={activation.courage}
+              onChange={(e) => updateActivation("courage", e.target.value)}
+              placeholder="Qual desafio vou enfrentar hoje?"
+              className="w-full bg-secondary/60 border border-border/60 rounded-xl px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-[#F59E0B]/40 focus:border-[#F59E0B]/30 transition-all"
+            />
+          </div>
+          <div>
+            <label htmlFor="priority" className="text-[10px] font-semibold text-[#34D399] uppercase tracking-wider mb-1 block">
+              Prioridade #1
+            </label>
+            <input
+              id="priority"
+              type="text"
+              value={activation.priority}
+              onChange={(e) => updateActivation("priority", e.target.value)}
+              placeholder="Minha tarefa de maior alavancagem"
+              className="w-full bg-secondary/60 border border-border/60 rounded-xl px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-[#34D399]/40 focus:border-[#34D399]/30 transition-all"
+            />
+          </div>
         </div>
 
         {/* All done celebration */}

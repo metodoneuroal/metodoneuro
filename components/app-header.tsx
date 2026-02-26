@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react"
 import { Zap, Bell } from "lucide-react"
+import { NotificationsPanel } from "@/components/notifications-panel"
 
 export function AppHeader() {
   const [daysLeft, setDaysLeft] = useState(8)
   const [greeting, setGreeting] = useState("")
+  const [notificationsOpen, setNotificationsOpen] = useState(false)
 
   useEffect(() => {
     const hour = new Date().getHours()

@@ -12,6 +12,7 @@ import {
   type VideoLink,
 } from "@/lib/media-links"
 import { ProModal } from "@/components/pro-modal"
+import { BiohackerLibrary } from "@/components/biohacker-library"
 
 /**
  * Returns a Set of video IDs that are the first in their category (free to watch).
@@ -264,6 +265,9 @@ export function NeuralAcademy() {
       {activeVideo && (
         <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
       )}
+
+      {/* Biohacker Library */}
+      <BiohackerLibrary />
 
       <ProModal open={proModalOpen} onClose={() => setProModalOpen(false)} />
     </section>

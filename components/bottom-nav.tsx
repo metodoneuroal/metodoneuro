@@ -1,29 +1,8 @@
 "use client"
 
-import { Home, ShoppingBag, GraduationCap, Activity } from "lucide-react"
+import { Home, ShoppingBag, GraduationCap, Activity, Headphones } from "lucide-react"
 
-export type Tab = "home" | "academy" | "braindump" | "tracker" | "lojinha"
-
-function BrainIcon({ active }: { active: boolean }) {
-  return (
-    <svg
-      width="21"
-      height="21"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke={active ? "#00D4FF" : "#6B7084"}
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 2C8.5 2 6 4.5 6 7.5c0 1.5.5 2.8 1.3 3.8C6.5 12.2 6 13.5 6 15c0 3.3 2.7 6 6 6s6-2.7 6-6c0-1.5-.5-2.8-1.3-3.7.8-1 1.3-2.3 1.3-3.8C18 4.5 15.5 2 12 2z" />
-      <path d="M12 2v19" opacity="0.5" />
-      <path d="M8 8c1.5 0 2.5 1 4 1s2.5-1 4-1" opacity="0.5" />
-      <path d="M8 14c1.5 0 2.5 1 4 1s2.5-1 4-1" opacity="0.5" />
-    </svg>
-  )
-}
+export type Tab = "home" | "academy" | "meditar" | "tracker" | "lojinha"
 
 interface NavItem {
   id: Tab
@@ -43,9 +22,9 @@ const navItems: NavItem[] = [
     icon: (active) => <GraduationCap className="w-[20px] h-[20px]" strokeWidth={active ? 2 : 1.8} />,
   },
   {
-    id: "braindump",
-    label: "Brain Dump",
-    icon: (active) => <BrainIcon active={active} />,
+    id: "meditar",
+    label: "Meditar",
+    icon: (active) => <Headphones className="w-[20px] h-[20px]" strokeWidth={active ? 2 : 1.8} />,
   },
   {
     id: "tracker",

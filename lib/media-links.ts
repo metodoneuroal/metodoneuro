@@ -22,6 +22,18 @@ export interface PlaylistLink {
   icon: "gamma" | "flow" | "dopamine" | "alpha"
 }
 
+export interface MeditationLink {
+  id: string
+  title: string
+  description: string
+  duration: string
+  /** URL do Spotify ou Google Drive */
+  url: string
+  category: "foco" | "sono" | "ansiedade" | "energia" | "clareza"
+  /** true = disponivel para usuarios free (primeiro de cada categoria) */
+  isFree?: boolean
+}
+
 export interface VideoLink {
   id: string
   title: string
@@ -127,6 +139,97 @@ export const videoLinks: VideoLink[] = [
     url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     duration: "8 min",
     category: "Prática",
+  },
+]
+
+// ============================================================
+// MEDITACOES GUIADAS - Cole os links de audio aqui
+// ============================================================
+export const meditationLinks: MeditationLink[] = [
+  {
+    id: "med-foco-1",
+    title: "Foco Absoluto",
+    description: "Meditacao guiada para concentracao profunda e clareza mental.",
+    duration: "10 min",
+    url: "https://open.spotify.com/track/exemplo-foco-1",
+    category: "foco",
+    isFree: true,
+  },
+  {
+    id: "med-foco-2",
+    title: "Deep Work Meditation",
+    description: "Prepare sua mente para sessoes de trabalho profundo.",
+    duration: "15 min",
+    url: "https://drive.google.com/file/d/EXEMPLO_FOCO_2/view",
+    category: "foco",
+  },
+  {
+    id: "med-sono-1",
+    title: "Sono Reparador",
+    description: "Relaxamento progressivo para induzir sono profundo.",
+    duration: "20 min",
+    url: "https://open.spotify.com/track/exemplo-sono-1",
+    category: "sono",
+    isFree: true,
+  },
+  {
+    id: "med-sono-2",
+    title: "Delta Waves Sleep",
+    description: "Ondas delta para transicao suave ao sono profundo.",
+    duration: "30 min",
+    url: "https://drive.google.com/file/d/EXEMPLO_SONO_2/view",
+    category: "sono",
+  },
+  {
+    id: "med-ansiedade-1",
+    title: "Calma Interior",
+    description: "Tecnicas de respiracao para aliviar ansiedade aguda.",
+    duration: "8 min",
+    url: "https://open.spotify.com/track/exemplo-ansiedade-1",
+    category: "ansiedade",
+    isFree: true,
+  },
+  {
+    id: "med-ansiedade-2",
+    title: "Reset do Sistema Nervoso",
+    description: "Ativacao do sistema nervoso parassimpatico.",
+    duration: "12 min",
+    url: "https://drive.google.com/file/d/EXEMPLO_ANSIEDADE_2/view",
+    category: "ansiedade",
+  },
+  {
+    id: "med-energia-1",
+    title: "Energia Matinal",
+    description: "Ativacao energetica para comecar o dia com disposicao.",
+    duration: "7 min",
+    url: "https://open.spotify.com/track/exemplo-energia-1",
+    category: "energia",
+    isFree: true,
+  },
+  {
+    id: "med-energia-2",
+    title: "Power Nap Guidado",
+    description: "Cochilo estrategico de 20 min para recarregar.",
+    duration: "20 min",
+    url: "https://drive.google.com/file/d/EXEMPLO_ENERGIA_2/view",
+    category: "energia",
+  },
+  {
+    id: "med-clareza-1",
+    title: "Clareza de Decisao",
+    description: "Meditacao para tomar decisoes com mais clareza.",
+    duration: "12 min",
+    url: "https://open.spotify.com/track/exemplo-clareza-1",
+    category: "clareza",
+    isFree: true,
+  },
+  {
+    id: "med-clareza-2",
+    title: "Visao de Futuro",
+    description: "Visualizacao guiada para alinhar metas e proposito.",
+    duration: "18 min",
+    url: "https://drive.google.com/file/d/EXEMPLO_CLAREZA_2/view",
+    category: "clareza",
   },
 ]
 
